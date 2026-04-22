@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+
+{%block content %}
+
+
+<style>
+    .card{
+        border-radius: 7px;
+        padding: 7px;
+        margin: 10px;
+        text-align:center;
+
+    }
+    .card img{
+        height: 120px;
+        width: 100%;
+    
+    }
+    .card a{
+        margin-top: -15px;
+    }
+
+
+
+</style>
+   <div class="container-fluid" style="height: 100%;width: 100%">
+    <!-- 🎤 Voice Search Button -->
+       <div style="text-align:center; margin: 15px;">
+            <button onclick="startVoice()" class="btn btn-danger">
+            🎤 Speak to Search Food
+            </button>
+        </div>
+       <div class="row justify-content-center m-2">
+
+            {% if all_foods %}
+             
+             
+                   {% for food in all_foods %}
+                          <div class="col-md-2 m-2">
+                                 <div class="card" style="width: 11rem;height: 19.3rem;">
+                                <img src="{{food.img.url}}" class="card-img-top" alt="...">
+                                <div class="card-body">
+                                     <h6 class="card-title">{{food.name}}</h6>
+                                     <h6 class="card-text">&#8377;{{food.price}}</h6>
+                                     <p class="card-text"><b>{{food.category}}</b></p>
+                                     <a href="{% url 'add-2-cart' food.id %}"class="btn btn-success">ADD2CART</a>
+                                     <a href="{% url 'food-detail' food.id %}" class="btn btn-warning">More Details</a>
+                                </div>
+                                </div>
+                            </div>
+                   {% endfor %}
+            {% else %}
+
+                   <h3>No Food Items Found in the Database.....</h3>
+            {% endif %}
+
+
+       </div>
+       <div class="row">
+            <div class="col-md-4 offset-md-5">
+                  <div class="pagination">
+                    {% if all_foods.has_other_pages %}
+                            <ul style="display: flex;gap: 10px;list-style: none;text-decoration:none;">
+                                <!--PREVIOUS PAGE CREATION STARTED-->
+                                {% if all_foods.has_previous %}
+                                <li class="page-item">
+                                    <a href="?page{{all_foods.previous_page_number}}" class="page-link">PREVIOUS</a>
+                                </li>
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <a href="?page{{all_foods.paginator_number_pages}}">previous</a>
+                                </li>
+                                {% endif %}
+                                 <!--PREVIOUS PAGE CREATION ENDED-->
+                                <!--NUMBER SEQUENCE PAGES CREATION STARTED-->
+
+                                {% for i in all_foods.paginator.page_range %}
+                                    {% if all_foods.number == i %}
+                                          <li class="page-item active">
+                                            <a href="?page={{i}}">{{i}}</a>
+                                          </li>
+                                    {% else %}
+
+                                        <li class="page-item">
+                                            <a href="?page={{i}}">{{i}}</a>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+
+
+
+
+                                 <!--NUMBER SEQUENCE PAGES CREATION STARTED-->
+
+
+
+
+
+                                <!--NEXT PAGE CREATION STARTED-->
+                                {% if all_foods.has_next %}
+                                <li class="page-item">
+                                    <a href="?page={{all_foods.next_page_number}}" class="page-link">NEXT</a>
+                                </li>
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <a href="?page={{all_foods.paginator.number_pages}}" class="page-link">Next</a>
+                                </li>
+
+                                {% endif %}
+                                   <!--NEXT PAGE CREATION STARTED-->
+                            </ul>
+                        {% endif %}
+                       
+
+
+                  </div>
+
+            </div>
+       </div>
+
+
+    </div>
+
+
+<script>
+function startVoice() {
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+    recognition.lang = 'en-IN';
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        let speech = event.results[0][0].transcript.toLowerCase();
+        console.log("You said: " + speech);
+
+        // Redirect to Django search
+        window.location.href = "/search/?q=" + speech;
+    };
+
+    recognition.onerror = function() {
+        alert("Voice recognition not working. Try again.");
+    };
+}
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<h2 class="bg-primary text-center rounded-3 p-2 m-2">{{one_food.name}} Detail</h2>
+<a href="{% url 'show-foods' %}"class="btn btn-dark text-center p-1" style="float: right">SHOW FOODS</a>
+<img src="{{one_food.img.url}}"height="380" width="330" style="margin: 7px px;" alt="">
+
+<table style="margin: 5px 5px 0px;height: 200px;">
+    <tr>
+        <th>Food Item :</th>
+        <td>{{one_food.name}}</td>
+        
+    </tr>
+    <tr>
+        <th>price :</th>
+        <td>{{one_food.price}}</td>
+    </tr>
+    <tr>
+        <th>category :</th>
+        <td>{{one_food.category}}</td>
+    </tr>
+    <tr>
+        <th>Is Available? :</th>
+        <td>{{one_food.is_prepared}}</td>
+    </tr>
+    <tr>
+        <th>Description :</th>
+        <td>{{one_food.description}}</td>
+    </tr>
+
+</table>
+<div class="box" style="display: fiex;gap:100px;margin-left: 450px;">
+    <a href="{% url 'update-food' one_food.id %}" class="btn btn-warning">EDIT</a>
+    <a href="{% url 'delete-food' one_food.id %}" onclick="return deleted()" class="btn btn-danger">DELETE</a>
+
+
+</div>
+<script>
+    function deleted(){
+        alert("Food Item Deleted Successfully......")
+    }
+</script>
+{% endblock %}

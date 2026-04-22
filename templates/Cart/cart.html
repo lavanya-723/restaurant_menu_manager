@@ -1,0 +1,48 @@
+{% extends 'base.html'%}
+
+
+{% block content %}
+
+<hr>
+<h1 class="bg-primary text-center m-2">Cart Items Information</h1>
+
+<table align="center" width="750">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for i in cart_items %}
+            <tr>
+                <td>{{i.id}}</td>
+                
+                <td>
+                    <img src="{{i.food.image.url}}" height="50" alt="">
+                     <p>{{ i.food.image.url }}</p>
+                </td>
+                <td>{{i.food.name}}</td>
+                <td>&#8377;{{i.food.price}}</td>
+                <td>
+                    <a href="{% url 'reduce-cart-item' i.id %}" class="btn btn-warning">-</a>
+                    {{i.quantity}}
+                    <a href="{% url 'add-2-cart' i.food.id %}"class="btn btn-warning">+</a>
+                </td>
+                <td>&#8377;{{i.total_price}}</td>
+                <td>
+                    <a href="{% url 'remove-cart-item' i.id %}"class="btn btn-danger">Remove</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+<h1>Total Cart_Items Price : &#8377; {{total_cart_items_price}}</h1>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+                        
+            <h2 class="bg-warning text-center rounded-3 m-2 p-1">update Food Item
+                 <a href="{% url 'show-foods' %}"class="btn btn-dark text-center p-1" style="float: right">SHOW FOODS</a>
+            </h2>
+            <form action="" method="post" onsubmit="return updated()" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{form}}
+                <input type="submit" value="UPDATE FOOD ITEM" class="btn btn-success">
+            </form>   
+        </div>
+      </div>
+</div>
+
+<script>
+    function updated(){
+        alert("Food Item updated successfully....")
+    }
+</script>
+{% endblock %}
