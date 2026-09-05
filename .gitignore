@@ -1,5 +1,8 @@
 __pycache__/
 *.pyc
 db.sqlite3
-media/
+media/*
+!media/foods/
+!media/foods/*
 .env
+venv/
